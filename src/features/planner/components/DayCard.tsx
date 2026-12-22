@@ -46,7 +46,8 @@ interface Props {
 }
 
 function formatDate(dateStr: string): string {
-  const d = new Date(dateStr + 'T00:00:00Z')
+  const [year, month, day] = dateStr.split('-').map(Number)
+  const d = new Date(year, month - 1, day)
   const dayMonth = d.toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'short',
