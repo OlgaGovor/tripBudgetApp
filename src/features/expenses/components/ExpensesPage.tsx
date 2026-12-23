@@ -317,7 +317,7 @@ const ExpensesPage: React.FC = () => {
                       }}
                     >
                       {new Date(
-                        date + 'T00:00:00Z'
+                        date + 'T00:00:00'
                       ).toLocaleDateString('en', {
                         weekday: 'short',
                         month: 'short',
@@ -403,7 +403,7 @@ const ExpensesPage: React.FC = () => {
                                         gap: 6,
                                       }}
                                     >
-                                      {cat?.icon && (
+                                      {!e.transportLegId && cat?.icon && (
                                         <span
                                           style={{
                                             fontSize:
@@ -413,7 +413,6 @@ const ExpensesPage: React.FC = () => {
                                           {cat.icon}
                                         </span>
                                       )}
-
                                       <div>
                                         {e.note && (
                                           <p

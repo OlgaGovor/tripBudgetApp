@@ -189,9 +189,6 @@ const ExperienceExpenseCard: React.FC<{
         fontSize: '0.85rem',
       }}
     >
-      <span style={{ fontSize: '1rem', flexShrink: 0 }}>
-        📸
-      </span>
 
       <div
         style={{

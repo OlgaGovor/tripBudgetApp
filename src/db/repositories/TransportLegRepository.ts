@@ -7,6 +7,17 @@ import { StopRepository } from './StopRepository'
 import { ExpenseRepository } from './ExpenseRepository'
 import { TripRepository } from './TripRepository'
 
+const METHOD_LABELS: Record<TransportLeg['method'], string> = {
+  car: '🚗 Car',
+  bus: '🚌 Bus',
+  train: '🚆 Train',
+  plane: '✈️ Plane',
+  walk: '🚶 Walk',
+  boat: '⛵ Boat',
+  ferry: '⛴️ Ferry',
+  tour: '📸 Tour',
+}
+
 async function syncExpenseForTransportLeg(legId: string): Promise<void> {
   const leg = await db.transportLegs.get(legId)
   if (!leg) return
@@ -17,7 +28,9 @@ async function syncExpenseForTransportLeg(legId: string): Promise<void> {
   }
   const fromStop = await db.stops.get(leg.fromStopId)
   const toStop = await db.stops.get(leg.toStopId)
-  const note = leg.notes?.trim() || `${fromStop?.placeName ?? '?'} → ${toStop?.placeName ?? '?'}`
+  const note = leg.method === 'tour'
+      ? `${METHOD_LABELS[leg.method]}: ${leg.notes?.trim() || `${fromStop?.placeName ?? '?'} → ${toStop?.placeName ?? '?'}` || '?'}`
+      : `${METHOD_LABELS[leg.method]}: ${fromStop?.placeName ?? '?'} → ${toStop?.placeName ?? '?'}`;
   const date = leg.departureDateTime ? leg.departureDateTime.slice(0, 10) : new Date().toISOString().slice(0, 10)
   // Tours are experiences, not transport.
   const categoryId = leg.method === 'tour' ? 'cat-experience' : 'cat-transport'
